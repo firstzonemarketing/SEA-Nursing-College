@@ -87,7 +87,7 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 | Admissions | Procedure and document checklist, foreign national process, application preview | Yes | Build; three admissions routes returned HTTP 200 | Official form submission/privacy details and current dates/fees |
 | Facilities | Eight laboratory routes, clinical facilities, library, auditorium, hostel and facilities index | Yes | Build; listed facilities routes returned HTTP 200 | Current inventories, access, capacity, partner/rotation and fee details |
 | Gallery | Original local college images, event group labels, filters and lightbox | Yes | Build; `/gallery` returned HTTP 200 | Manual lightbox/mobile interaction pass |
-| Student testimonials | Published student statements and course/batch details | Yes | Build; `/testimonials` returned HTTP 200 | Confirm publication consent and currentness |
+| Student testimonials | Twelve statements, names, programme, batch/year, Bangalore location, and `t1.jpg`–`t12.jpg` photo mapping extracted from the supplied saved `students-testimonials.html` page | Yes; source wording is now in `src/data/site.js`; image mapping for Sanjem/Sanjukta corrected to source | Build and route smoke check; `/testimonials` returned HTTP 200 | Confirm publication consent and currentness |
 | Alumni talks | Three published alumni summaries | Yes | Build; `/alumni` returned HTTP 200 | Confirm details and permission for public reuse |
 | Results | Historical 2020–21 result figures | Yes; labelled historical | Build; `/results` returned HTTP 200 | Newer results not published in reviewed source |
 | SNA/NSS | Published activities and award claim | Yes | Build; `/sna-nss` returned HTTP 200 | Current-year calendar, representatives and media consent |
