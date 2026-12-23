@@ -55,6 +55,7 @@ const html = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10243a">
   <meta name="description" content="SEA College of Nursing website preview. Courses, admissions, campus, faculty, events and contact information.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,${(await readFile(path.join(root, 'public/favicon.svg'))).toString('base64')}">
   <title>SEA College of Nursing — Website Preview</title>
   <style>${css}</style>
 </head>
