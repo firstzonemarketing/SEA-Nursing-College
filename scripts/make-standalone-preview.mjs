@@ -33,6 +33,18 @@ for (let index = 1; index <= 11; index++) {
   const bytes = await readFile(path.join(recruiterRoot, filename))
   media[`recruiters/${filename}`] = `data:image/jpeg;base64,${bytes.toString('base64')}`
 }
+const snaRoot = path.join(dist, 'assets', 'sna-nss')
+for (const filename of await readdir(snaRoot)) {
+  if (!filename.toLowerCase().endsWith('.jpg')) continue
+  const bytes = await readFile(path.join(snaRoot, filename))
+  media[`sna-nss/${filename}`] = `data:image/jpeg;base64,${bytes.toString('base64')}`
+}
+const placementsRoot = path.join(dist, 'assets', 'placements')
+for (const filename of await readdir(placementsRoot)) {
+  if (!filename.toLowerCase().endsWith('.jpg')) continue
+  const bytes = await readFile(path.join(placementsRoot, filename))
+  media[`placements/${filename}`] = `data:image/jpeg;base64,${bytes.toString('base64')}`
+}
 const map = JSON.stringify(media)
 const bootstrap = `(()=>{const seaMedia=${map};const resolveSeaMedia=value=>{if(typeof value!=="string")return value;let marker="/sea-media/";let at=value.indexOf(marker);if(at>=0)return seaMedia[value.slice(at+marker.length)]||value;marker="/assets/";at=value.indexOf(marker);if(at>=0)return seaMedia[value.slice(at+marker.length)]||value;return value};const nativeSetAttribute=Element.prototype.setAttribute;Element.prototype.setAttribute=function(name,value){if(this instanceof HTMLImageElement&&String(name).toLowerCase()==="src")value=resolveSeaMedia(value);return nativeSetAttribute.call(this,name,value)};const srcDescriptor=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");if(srcDescriptor?.set)Object.defineProperty(HTMLImageElement.prototype,"src",{...srcDescriptor,set(value){return srcDescriptor.set.call(this,resolveSeaMedia(value))}})})();`
 const safeJs = js.replaceAll('</script', '<\\/script')

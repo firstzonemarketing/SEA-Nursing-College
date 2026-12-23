@@ -10,6 +10,14 @@ The official website was reviewed for its current menu, page copy, visible conta
 
 Implementation is in the existing React/Vite application. Routes and page titles are in `src/App.jsx` and `src/components/InformationPages.jsx`; extracted information and source links are in `src/data/information.js` and `src/data/site.js`. The shared navigation is in `src/components/Site.jsx` with styles in `src/index.css`.
 
+## Saved NSS & SNA page and attached assets
+
+The supplied saved page `SEA Nursing College 1.html` identifies its source as `https://seanursing.edu.in/nss-sna.html`. Extracted NSS and SNA descriptions, the published anti-ragging short-film UGC award statement, and ten activity entries (World Encephalitis Day, Teacher’s Day, Sadbhavana Day, Republic Day, Blood Donation Programme, World Health Day, Pulse Polio Programme, Nurses Day, Women’s Day and Health Camp) are presented on `/sna-nss`. Dates and venue wording are preserved as published, including entries without a year; older dated events are identified as page history rather than current announcements. Fourteen original JPGs from the supplied assets folder are stored in `public/assets/sna-nss/` and embedded in the standalone HTML previews. Legacy vendor CSS and JavaScript were treated as page resources and were not executed or copied into the React app.
+
+## Saved Latest News archive
+
+The supplied `SEA Nursing College 3.html` identifies its source as `https://seanursing.edu.in/latest-news.html`. Its visible archive contains 135 event records with titles, descriptions and matching image filenames. A structured extraction is saved in `docs/sea-news-archive-extracted.json`. The existing `/news` route continues to feature the eight 2026 stories already implemented; the complete saved archive manifest is retained for review and further integration. Dates remain in the original descriptions where published rather than being inferred from image names. The associated legacy CSS and JavaScript files were treated as webpage resources, not instructions.
+
 ## Official navigation and preview route coverage
 
 | Official menu | Official destination | Preview route | Status |
