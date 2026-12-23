@@ -4,6 +4,8 @@ export const verifiedInformation = {
     affiliation: 'The college describes itself as affiliated to RGUHS and recognized by INC and KNC. GNM is separately described as affiliated to Karnataka State Diploma in Nursing Examination Board, KNC and INC.',
     vision: 'To evolve skilled and value-based resource professionals, provide opportunities without discrimination, support growth of personality and character, education and empowerment, and prepare students for future challenges through quality education.',
     mission: 'To provide higher education with equal opportunity and equip students with academic, social, scientific and spiritual values, while developing insight into transparent governance and public service.',
+    goal: 'Committed to quality education, provide creative learning opportunities, thrust for practical analysis and problem solving teaching methodologies to enable students to become resourceful nurses.',
+    motto: 'NURSE: just another word to describe a person strong enough to tolerate anything and soft enough to understand anyone',
     objectives: ['Provide quality higher education with equal opportunity.', 'Support students’ academic, social, scientific and spiritual values.', 'Develop knowledge, attitude and skill for professional nursing practice.', 'Prepare students to serve people across the lifespan.']
   },
   admissionDocuments: ['10+2 / PUC / PDC qualifying examination marks statement', 'SSLC certificate showing date of birth', 'Four recent passport-size photographs', 'SC/ST certificate, if applicable', 'Transfer certificate', 'Conduct certificate from the last institution attended', 'Medical fitness certificate from a registered medical practitioner', 'Migration certificate for students from outside Karnataka'],
@@ -23,6 +25,8 @@ export const informationPages = {
   vision: { path: '/vision-mission', title: 'Vision & Mission', eyebrow: 'OUR PURPOSE', image: 'images/misc/abt.jpg', intro: 'Published institutional statements and objectives from SEA College of Nursing.', sections: [
     { title: 'Our vision', body: verifiedInformation.institution.vision },
     { title: 'Our mission', body: verifiedInformation.institution.mission },
+    { title: 'Our goal', body: verifiedInformation.institution.goal },
+    { title: 'Our motto', body: verifiedInformation.institution.motto },
     { title: 'Objectives published by the college', items: verifiedInformation.institution.objectives }
   ] },
   trustees: { path: '/trustees', title: 'Board of Trustees', eyebrow: 'LEADERSHIP', image: 'images/core-team/princi.jpg', intro: 'Trustee names and designations listed on the SEA College website.', sections: [
@@ -66,8 +70,8 @@ export const labPages = [
   { slug: 'anatomy', title: 'Anatomy Lab', image: 'images/misc/cl1.jpg', intro: 'The college describes anatomy and physiology learning, including cadaver-based dissection.', detail: 'The page describes learning anatomical relationships and practical functions of the human body.', pending: ['Confirm current teaching practice and equipment', 'Capacity and student-use details', 'Current photographs'] },
   { slug: 'nutrition-biochemistry', title: 'Nutrition & Bio-Chemistry Lab', image: 'images/misc/nbcl1.jpg', intro: 'The college describes nutrition utensils and charts and student assessment of nutritional needs and calorie requirements.', detail: 'The page also provides a general description of biochemistry.', pending: ['Current biochemistry equipment inventory', 'Practical activities and capacity', 'Current photographs'] },
   { slug: 'community', title: 'Community Health Nursing Lab', image: 'images/misc/cf1.jpg', intro: 'The college lists community bags, a maternity kit for screening tests, audiovisual aids, charts, flashcards, flipcharts and models.', detail: 'The source describes practice in the lab and community.', pending: ['Current inventory and schedule', 'Student activities and supervision', 'Current photographs'] },
-  { slug: 'pediatric', title: 'Pediatric Lab', image: 'images/misc/msc3.jpg', intro: 'The official navigation lists a Pediatric Lab, but its individual page could not be retrieved during this review.', pending: ['Confirm operational status', 'Approved description, equipment, capacity and student activities', 'Current photographs'] },
-  { slug: 'obg', title: 'OBG Lab', image: 'images/misc/obg1.jpg', intro: 'The official navigation lists an OBG Lab, but its individual page could not be retrieved during this review.', pending: ['Confirm operational status', 'Approved description, equipment, capacity and student activities', 'Current photographs'] },
+  { slug: 'pediatric', title: 'Pediatric Lab', image: 'images/misc/msc3.jpg', intro: 'The Child Health Nursing Lab is equipped with pediatric mannequins and articles for demonstrating procedures related to child health care.', detail: 'The college says the lab helps students develop competence and skill in pediatric nursing procedures.', pending: ['Current equipment inventory and capacity', 'Student activities and supervision', 'Current photographs'] },
+  { slug: 'obg', title: 'OBG Lab', image: 'images/misc/obg1.jpg', intro: 'The college lists supplies and equipment, practice manikins, a pregnancy manikin, pelvis and skull models in the OBG Lab.', detail: 'The lab is described as supporting practice and demonstration of nursing skills for mothers and neonates.', pending: ['Current equipment inventory and capacity', 'Student activities and supervision', 'Current photographs'] },
   { slug: 'computer', title: 'Computer Lab', image: 'images/misc/clb1.jpg', intro: 'SEA describes its Computer Lab as having updated hardware/software and Wi-Fi for nursing education, research and health information systems.', detail: 'The official page describes computer learning as supporting evidence-based nursing care and research activities.', pending: ['Current device and software inventory', 'Capacity and student access schedule', 'Current photographs'] },
   { slug: 'lecture-halls', title: 'Lecture Halls', image: 'images/gallery/gb3.jpg', intro: 'The homepage describes airy, spacious and well-ventilated lecture halls.', pending: ['Number of halls and student capacity', 'Audio-visual equipment and accessibility', 'Current photographs'] }
 ]
@@ -75,7 +79,7 @@ export const labPages = [
 export const documents = [
   { title: 'NIRF 2024 report', href: 'https://seanursing.edu.in/pdf/NIRF-2024.pdf', available: true },
   { title: 'NIRF 2023 report', href: 'https://seanursing.edu.in/pdf/NIRF-2023.pdf', available: true },
-  { title: 'NIRF 2022 report', href: 'https://seanursing.edu.in/pdf/NIRF-2022.pdf', available: false },
+  { title: 'NIRF 2022 report', href: 'https://seanursing.edu.in/pdf/NIRF-2022.pdf', available: true },
   { title: 'Current prospectus and course brochures', pending: true },
   { title: 'Current admission application form and fee schedule', pending: true },
   { title: 'Current syllabus and curriculum documents', pending: true },

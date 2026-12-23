@@ -1,0 +1,78 @@
+# SEA College of Nursing: content extraction and implementation report
+
+Audit date: 23 December 2026
+
+Primary source: [seanursing.edu.in](https://seanursing.edu.in/)
+
+## Scope and evidence
+
+The official website was reviewed for its current menu, page copy, visible contact details, published reports, alumni statements, and image/media use. Content in the preview is restricted to information attributed to the college website. Where currentness, dates, ownership, consent, or contradictory source details could not be verified, the page labels the item for confirmation instead of presenting it as settled fact.
+
+Implementation is in the existing React/Vite application. Routes and page titles are in `src/App.jsx` and `src/components/InformationPages.jsx`; extracted information and source links are in `src/data/information.js` and `src/data/site.js`. The shared navigation is in `src/components/Site.jsx` with styles in `src/index.css`.
+
+## Official navigation and preview route coverage
+
+| Official menu | Official destination | Preview route | Status |
+| --- | --- | --- | --- |
+| Home | `/` | `/` | Implemented; source homepage content and local college media |
+| About Us → About Institution | `/about-us.html` | `/about` | Implemented |
+| About Us → Vision & Mission | `/vision-mission.html` | `/vision-mission` | Implemented; vision, mission, goal and motto |
+| About Us → Board of Trustee | `/board-of-trustee.html` | `/trustees` | Implemented; names listed; current titles need confirmation |
+| About Us → Principal’s Message | `/principal-message.html` | `/principal` | Implemented; biography/current details need confirmation |
+| About Us → Faculties | `/faculties.html` | `/faculty` | Implemented; current roles/details need confirmation |
+| Courses → GNM | `/Diploma-in-General-Nursing.html` | `/academics/gnm` | Implemented |
+| Courses → UG → B.Sc Nursing | `/BSc-Nursing.html` | `/academics/bsc-nursing` | Implemented |
+| Courses → UG → Post Basic Nursing | `/Post-Basic-Nursing.html` | `/academics/post-basic-bsc-nursing` | Implemented |
+| Courses → PG → M.Sc Nursing | `/MSc-Nursing.html` | `/academics/msc-nursing` | Implemented; current specialties/intake need confirmation |
+| Admissions → Procedure | `/admission-procedure.html` | `/admissions` | Implemented; date-sensitive items flagged |
+| Admissions → Apply Online | `/apply-online.html` | `/admissions/apply` | Preview form is frontend-only; official application link retained; submission not tested |
+| Admissions → Foreign Nationals | `/foreign-nationals.html` | `/admissions/foreign-national` | Implemented |
+| Facilities → AV Aids | `/av-aids.html` | `/facilities/labs/av-aids` | Implemented |
+| Facilities → Fundamental Nursing Lab | `/fundamental-nursing-lab.html` | `/facilities/labs/fundamental-nursing` | Implemented |
+| Facilities → Anatomy Lab | `/anatomy-lab.html` | `/facilities/labs/anatomy` | Implemented |
+| Facilities → Nutrition Bio-Chemistry Lab | `/nutrition-bio-chemistry-lab.html` | `/facilities/labs/nutrition-biochemistry` | Implemented |
+| Facilities → Community Lab | `/community-lab.html` | `/facilities/labs/community` | Implemented |
+| Facilities → Paediatric Lab | `/paediartic-lab.html` | `/facilities/labs/pediatric` | Implemented; spelling preserved in official source URL |
+| Facilities → OBG Lab | `/obg-lab.html` | `/facilities/labs/obg` | Implemented |
+| Facilities → Computer Lab | `/computer-lab.html` | `/facilities/labs/computer` | Implemented |
+| Facilities → Clinical Facilities | `/clinical-facilities.html` | `/clinical-facilities` | Implemented; named partner/rotation details need confirmation |
+| Facilities → Library | `/library.html` | `/facilities/library` | Implemented; source holdings shown, currentness needs confirmation |
+| Facilities → Auditorium | `/auditorium.html` | `/facilities/auditorium` | Implemented; capacity/equipment need confirmation |
+| Facilities → Hostel | `/hostel.html` | `/facilities/hostel` | Implemented; current availability/fees need confirmation |
+| Photo Gallery | `/photo-gallery.html` | `/gallery` | Implemented; lightbox and category filtering |
+| Student Testimonials | `/students-testimonials.html` | `/testimonials` | Implemented |
+| Alumni Talks | `/alumni-talks.html` | `/alumni` | Implemented with three published alumni profiles |
+| Results | `/results.html` | `/results` | Implemented; historical 2020–21 figures clearly dated |
+| NSS / SNA | `/nss-sna.html` | `/sna-nss` | Implemented; ongoing activity updates need confirmation |
+| Placements | `/placements.html` | `/placements` | Implemented; broad source claim is contextualized and current cohort data requested |
+| Latest News | `/latest-news.html` | `/news` | Implemented; current events should be confirmed before promotion |
+| NIRF reports | `/pdf/NIRF-2022.pdf`, `/pdf/NIRF-2023.pdf`, `/pdf/NIRF-2024.pdf` | `/nirf`, `/documents` | All three links included |
+| Contact Us | `/contact-us.html` | `/contact` | Implemented; contact/address conflict flagged |
+| Student Feedback | `/students-feedback.html` | `/feedback` | Implemented as non-transmitting preview with official survey link |
+
+The preview also provides linked support pages for FAQ, help desk, support, documents, and search. These are explicitly marked as requiring institutional details where no distinct, verified source page/process was identified.
+
+## Content and media inventory
+
+- **College identity:** Existing SEA logo and branding are reused.
+- **Images:** The project contains 152 image files organized under `clinical-facilities` (11), `core-team` (1), `faculties` (16), `gal` (28), `gallery` (12), `library` (8), `misc` (52), `news` (8), `slider` (3), and `testimonials` (12). The React preview uses project-local college media, with generated optimized variants under `public/sea-media` where available.
+- **Video:** No downloaded video file is included in the project. Any external video link is kept as a link and should be checked against its official source before publication.
+- **Reports:** NIRF 2022, 2023, and 2024 PDFs are linked directly on the college domain. Prospectus, current fee schedule, course brochures, current syllabus and current approval orders were not verified as downloadable public documents in this extraction.
+- **Forms:** Enquiry/application/feedback previews validate in the browser and show local demo feedback only. They do not send or save responses. The official application and feedback destinations are linked separately.
+
+## Items requiring college confirmation
+
+1. Contact page source material shows differing campus address/email combinations across official pages. The contact page currently displays the details already used in the project; management should confirm the canonical postal address and admissions email before launch.
+2. Confirm current affiliation, recognition, approved intake, M.Sc specialties, and validity dates using current official orders.
+3. Confirm current fees, deadlines, refund policy, application fields, privacy notice and actual form recipient.
+4. Confirm current lab inventories, clinical partner names, rotations, hostel capacity/availability/fees, facility access and library figures.
+5. Confirm current faculty titles, trustee appointments, alumni identity/copy/photo reuse permission, and consent for student/faculty images.
+6. Provide current news/event dates and year-wise placement cohorts to replace undated or historical claims.
+7. Supply current prospectus and downloadable approved documents if they should appear in the downloads section.
+8. The official image files are local, but a per-file source URL, capture date and rights/consent record are not consistently preserved in an asset manifest. Add that attribution/permission metadata before public reuse beyond this preview.
+
+## Verification status
+
+- Production build: run after the final navigation/content update; result recorded in the accompanying task completion message.
+- Route and interaction checks: code-level route coverage is present. A full manual browser pass for every nested keyboard/menu state and every external destination remains to be done.
+- External official form submission was not tested, and preview forms are intentionally frontend-only.
