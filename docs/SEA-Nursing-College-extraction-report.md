@@ -76,3 +76,32 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 - Production build: run after the final navigation/content update; result recorded in the accompanying task completion message.
 - Route and interaction checks: code-level route coverage is present. A full manual browser pass for every nested keyboard/menu state and every external destination remains to be done.
 - External official form submission was not tested, and preview forms are intentionally frontend-only.
+
+## Page-by-page implementation report
+
+| Page / group | Content extracted | Implemented | Tested | Pending |
+| --- | --- | --- | --- | --- |
+| Home | Hero, registration fields, pledge themes, about, vision/mission, course summaries, facilities, four faculty highlights, gallery, testimonials, events; source counters report zero | Yes; uses sourced media and keeps placement-logo gap visible | Production build; route smoke request returned HTTP 200 | Recruiter image files unavailable locally; no approved college stats beyond trust founding year and programme counts |
+| About Us | Institution, vision/mission/goal/motto, trustees, principal message, faculty directory | Yes | Build; routes `/about`, `/vision-mission`, `/trustees`, `/principal`, `/faculty` returned HTTP 200 | Current titles, biographies and image consent need management review |
+| Courses | Four programmes, durations, descriptions, objectives/subjects, eligibility and affiliation statements | Yes; one detail route per course | Build; all four course routes returned HTTP 200 | Current intake, fees, dates, syllabus and approvals |
+| Admissions | Procedure and document checklist, foreign national process, application preview | Yes | Build; three admissions routes returned HTTP 200 | Official form submission/privacy details and current dates/fees |
+| Facilities | Eight laboratory routes, clinical facilities, library, auditorium, hostel and facilities index | Yes | Build; listed facilities routes returned HTTP 200 | Current inventories, access, capacity, partner/rotation and fee details |
+| Gallery | Original local college images, event group labels, filters and lightbox | Yes | Build; `/gallery` returned HTTP 200 | Manual lightbox/mobile interaction pass |
+| Student testimonials | Published student statements and course/batch details | Yes | Build; `/testimonials` returned HTTP 200 | Confirm publication consent and currentness |
+| Alumni talks | Three published alumni summaries | Yes | Build; `/alumni` returned HTTP 200 | Confirm details and permission for public reuse |
+| Results | Historical 2020–21 result figures | Yes; labelled historical | Build; `/results` returned HTTP 200 | Newer results not published in reviewed source |
+| SNA/NSS | Published activities and award claim | Yes | Build; `/sna-nss` returned HTTP 200 | Current-year calendar, representatives and media consent |
+| Placements | Source placement description and international preparation claims | Yes; undated 100% claim is identified as source wording and not presented as verified current data | Build; `/placements` returned HTTP 200 | Cohort-level results, current recruiter names and logo files |
+| News & Events | Six sourced 2026 events and linked conference video | Yes | Build; `/news` returned HTTP 200 | Recheck event dates and YouTube availability before launch |
+| NIRF | Official 2022, 2023 and 2024 PDFs | Yes | Build; `/nirf` returned HTTP 200 | Current approvals/accreditation orders |
+| Contact | Official contact page address, phone/email, exact source map embed and enquiry form | Yes | Build; `/contact` returned HTTP 200 | Reconcile address variant on the vision page |
+| Student Feedback | Published NAAC survey identity fields and 20 rating questions plus open response | Yes; local-only validation | Build; `/feedback` returned HTTP 200 | Official survey link/data handling not tested |
+| Footer, help and support | Useful links and contact details; FAQ/help/support routes | Yes; unverified help details are marked | Build; all 41 defined SPA paths returned HTTP 200 | Browser-level checks for keyboard/mobile dropdown states and all external destinations |
+
+### Remaining external and interaction checks
+
+- The local production build and a 42-route HTTP smoke check passed. These checks confirm that the SPA shell is served at each route; they do not simulate browser rendering or click each menu item.
+- No browser automation tool is configured in this project environment, so keyboard focus, mobile expansion, lightbox behavior, client-side form validation and browser console output still need a manual browser pass.
+- The official site exposes eleven recruiter gallery image URLs under `/images/recruiters/`; those files were not available in the project’s local media extraction. Their logos and employer names are intentionally omitted pending retrieval and verification.
+- The official homepage source currently renders its four statistic counters as `0`; the preview does not turn those counters into fabricated counts.
+- The official contact page’s embedded map is implemented from the exact source iframe destination. Its actual display depends on Google Maps availability and network access.
