@@ -49,4 +49,7 @@ const html = `<!doctype html>
 `
 const output = path.join(root, 'SEA-Nursing-College-Preview.html')
 await writeFile(output, html, 'utf8')
-console.log(`Created ${path.basename(output)} (${(Buffer.byteLength(html) / 1_000_000).toFixed(1)} MB, ${Object.keys(media).length} embedded images).`)
+const showcase = path.join(root, 'SEA-Nursing-College-Showcase.html')
+const showcaseHtml = html.replace(/<title>[^<]*<\/title>/, '<title>SEA College of Nursing — Showcase</title>')
+await writeFile(showcase, showcaseHtml, 'utf8')
+console.log(`Created ${path.basename(output)} and ${path.basename(showcase)} (${(Buffer.byteLength(html) / 1_000_000).toFixed(1)} MB each, ${Object.keys(media).length} embedded images).`)
