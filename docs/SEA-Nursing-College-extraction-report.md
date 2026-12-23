@@ -92,7 +92,7 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 | Results | Historical 2020–21 result figures | Yes; labelled historical | Build; `/results` returned HTTP 200 | Newer results not published in reviewed source |
 | SNA/NSS | Published activities and award claim | Yes | Build; `/sna-nss` returned HTTP 200 | Current-year calendar, representatives and media consent |
 | Placements | Source placement description and international preparation claims | Yes; undated 100% claim is identified as source wording and not presented as verified current data | Build; `/placements` returned HTTP 200 | Cohort-level results, current recruiter names and logo files |
-| News & Events | Six sourced 2026 events and linked conference video | Yes | Build; `/news` returned HTTP 200 | Recheck event dates and YouTube availability before launch |
+| News & Events | Eight 2026 listing entries (date, location, summary, original local photo) and linked conference video | Yes; each listing item has a local detail route | Build; listing and detail routes included in route smoke check | The official listing has more 2025–2022 archive items; the individual article pages for the eight 2026 entries could not be retrieved in this audit |
 | NIRF | Official 2022, 2023 and 2024 PDFs | Yes | Build; `/nirf` returned HTTP 200 | Current approvals/accreditation orders |
 | Contact | Official contact page address, phone/email, exact source map embed and enquiry form | Yes | Build; `/contact` returned HTTP 200 | Reconcile address variant on the vision page |
 | Student Feedback | Published NAAC survey identity fields and 20 rating questions plus open response | Yes; local-only validation | Build; `/feedback` returned HTTP 200 | Official survey link/data handling not tested |
@@ -100,8 +100,10 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 
 ### Remaining external and interaction checks
 
-- The local production build and a 42-route HTTP smoke check passed. These checks confirm that the SPA shell is served at each route; they do not simulate browser rendering or click each menu item.
+- The local production build and a 50-route HTTP smoke check passed. These checks confirm that the SPA shell is served at each route; they do not simulate browser rendering or click each menu item.
 - No browser automation tool is configured in this project environment, so keyboard focus, mobile expansion, lightbox behavior, client-side form validation and browser console output still need a manual browser pass.
 - The official site exposes eleven recruiter gallery image URLs under `/images/recruiters/`; those files were not available in the project’s local media extraction. Their logos and employer names are intentionally omitted pending retrieval and verification.
+- The eight 2026 news detail URLs discovered from the official listing are recorded in `src/data/site.js`. The extraction tool could not retrieve their article bodies, so their preview detail routes show only listing copy and clearly mark the full article unavailable: `world-heart-day-trust-in-hospital-2026.html`, `world-heart-day-trust-in-SEA-2026.html`, `world-heart-day-medicover-hospital-2026%20copy.html`, `gowri-habba-2026.html`, `big-fm-impact-award-2026.html`, `teachers-day-celebration-2026.html`, `shri-krishna-janmashtami-2026.html`, and `participation-in-blood-donation-drive-2026.html`.
+- The official news archive also includes older entries back to at least 2022. They remain reachable through the official archive link and are not yet mirrored as local event pages.
 - The official homepage source currently renders its four statistic counters as `0`; the preview does not turn those counters into fabricated counts.
 - The official contact page’s embedded map is implemented from the exact source iframe destination. Its actual display depends on Google Maps availability and network access.
