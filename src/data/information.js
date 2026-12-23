@@ -78,9 +78,9 @@ export const labPages = [
 ]
 
 export const documents = [
-  { title: 'NIRF 2024 report', href: 'https://seanursing.edu.in/pdf/NIRF-2024.pdf', available: true },
-  { title: 'NIRF 2023 report', href: 'https://seanursing.edu.in/pdf/NIRF-2023.pdf', available: true },
-  { title: 'NIRF 2022 report', href: 'https://seanursing.edu.in/pdf/NIRF-2022.pdf', available: true },
+  { title: 'NIRF 2024 report', href: 'https://seanursing.edu.in/pdf/NIRF-2024.pdf', localHref: `${import.meta.env.BASE_URL}assets/documents/NIRF-2024.pdf`, available: true },
+  { title: 'NIRF 2023 report', href: 'https://seanursing.edu.in/pdf/NIRF-2023.pdf', localHref: `${import.meta.env.BASE_URL}assets/documents/NIRF-2023.pdf`, available: true },
+  { title: 'NIRF 2022 report', href: 'https://seanursing.edu.in/pdf/NIRF-2022.pdf', localHref: `${import.meta.env.BASE_URL}assets/documents/NIRF-2022.pdf`, available: true },
   { title: 'Current prospectus and course brochures', pending: true },
   { title: 'Current admission application form and fee schedule', pending: true },
   { title: 'Current syllabus and curriculum documents', pending: true },

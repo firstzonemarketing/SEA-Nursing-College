@@ -58,6 +58,8 @@ export const events = [
   { slug:'blood-donation-drive-2026', title:'Participation in Blood Donation Drive', date:'2 September 2026', location:'Lions Club of Bangalore', text:'SEA Group of Institutions organized a blood donation camp with participation from staff, students and volunteers, promoting health awareness and community service.', image:'images/news/BDC2026/bdc.jpg', sourceUrl:'https://seanursing.edu.in/participation-in-blood-donation-drive-2026.html' }
 ]
 
+export const recruiters = Array.from({length:11},(_,index)=>({image:`assets/recruiters/r${index+1}.jpg`,source:`https://seanursing.edu.in/images/recruiters/r${index+1}.jpg`}))
+
 export const testimonials = [
   {name:'Ms. Sneha Banerjee',programme:'GNM',batch:'2017–2020',image:'images/testimonials/t1.jpg',text:'My experience was so good with teachers and the principal. They helped me a lot in studies and listened to and sorted out every small problem.'},
   {name:'Ms. Urbi Gosh',programme:'GNM',batch:'2018–2020',image:'images/testimonials/t2.jpg',text:'One of the good nursing colleges in Bangalore with separate residential hostels for boys and girls. Teaching facilities are excellent and the atmosphere is very good.'},

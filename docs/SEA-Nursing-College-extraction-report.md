@@ -55,9 +55,9 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 ## Content and media inventory
 
 - **College identity:** Existing SEA logo and branding are reused.
-- **Images:** The project contains 152 image files organized under `clinical-facilities` (11), `core-team` (1), `faculties` (16), `gal` (28), `gallery` (12), `library` (8), `misc` (52), `news` (8), `slider` (3), and `testimonials` (12). The React preview uses project-local college media, with generated optimized variants under `public/sea-media` where available.
+- **Images:** The project’s optimized SEA image collection contains 152 images organized under `clinical-facilities` (11), `core-team` (1), `faculties` (16), `gal` (28), `gallery` (12), `library` (8), `misc` (52), `news` (8), `slider` (3), and `testimonials` (12). Eleven original recruiter logos from `https://seanursing.edu.in/images/recruiters/r1.jpg` through `r11.jpg` are now stored under `public/assets/recruiters/` and shown on Home. The official gallery supplies no text names for those individual marks, so names are not inferred.
 - **Video:** No downloaded video file is included in the project. Any external video link is kept as a link and should be checked against its official source before publication.
-- **Reports:** NIRF 2022, 2023, and 2024 PDFs are linked directly on the college domain. Prospectus, current fee schedule, course brochures, current syllabus and current approval orders were not verified as downloadable public documents in this extraction.
+- **Reports:** NIRF 2022, 2023, and 2024 PDFs were downloaded to `public/assets/documents/` from the official college domain and are linked locally in the React site. Prospectus, current fee schedule, course brochures, current syllabus and current approval orders were not verified as downloadable public documents in this extraction.
 - **Forms:** Enquiry/application/feedback previews validate in the browser and show local demo feedback only. They do not send or save responses. The official application and feedback destinations are linked separately.
 
 ## Items requiring college confirmation
@@ -81,7 +81,7 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 
 | Page / group | Content extracted | Implemented | Tested | Pending |
 | --- | --- | --- | --- | --- |
-| Home | Hero, registration fields, pledge themes, about, vision/mission, course summaries, facilities, four faculty highlights, gallery, testimonials, events; source counters report zero | Yes; uses sourced media and keeps placement-logo gap visible | Production build; route smoke request returned HTTP 200 | Recruiter image files unavailable locally; no approved college stats beyond trust founding year and programme counts |
+| Home | Hero, registration fields, pledge themes, about, vision/mission, course summaries, facilities, four faculty highlights, gallery, recruiter logos, testimonials, events; source counters report zero | Yes; official logos downloaded, names not inferred | Production build; route smoke request returned HTTP 200 | No approved college stats beyond trust founding year and programme counts |
 | About Us | Institution, vision/mission/goal/motto, trustees, principal message, faculty directory | Yes | Build; routes `/about`, `/vision-mission`, `/trustees`, `/principal`, `/faculty` returned HTTP 200 | Current titles, biographies and image consent need management review |
 | Courses | Four programmes, durations, descriptions, objectives/subjects, eligibility and affiliation statements | Yes; one detail route per course | Build; all four course routes returned HTTP 200 | Current intake, fees, dates, syllabus and approvals |
 | Admissions | Procedure and document checklist, foreign national process, application preview | Yes | Build; three admissions routes returned HTTP 200 | Official form submission/privacy details and current dates/fees |
@@ -102,7 +102,7 @@ The preview also provides linked support pages for FAQ, help desk, support, docu
 
 - The local production build and a 50-route HTTP smoke check passed. These checks confirm that the SPA shell is served at each route; they do not simulate browser rendering or click each menu item.
 - No browser automation tool is configured in this project environment, so keyboard focus, mobile expansion, lightbox behavior, client-side form validation and browser console output still need a manual browser pass.
-- The official site exposes eleven recruiter gallery image URLs under `/images/recruiters/`; those files were not available in the project’s local media extraction. Their logos and employer names are intentionally omitted pending retrieval and verification.
+- Recruiter logos are now local under `public/assets/recruiters/`; the site does not publish accompanying employer-name text in that gallery. The original source is `https://seanursing.edu.in/placements.html`.
 - The eight 2026 news detail URLs discovered from the official listing are recorded in `src/data/site.js`. The extraction tool could not retrieve their article bodies, so their preview detail routes show only listing copy and clearly mark the full article unavailable: `world-heart-day-trust-in-hospital-2026.html`, `world-heart-day-trust-in-SEA-2026.html`, `world-heart-day-medicover-hospital-2026%20copy.html`, `gowri-habba-2026.html`, `big-fm-impact-award-2026.html`, `teachers-day-celebration-2026.html`, `shri-krishna-janmashtami-2026.html`, and `participation-in-blood-donation-drive-2026.html`.
 - The official news archive also includes older entries back to at least 2022. They remain reachable through the official archive link and are not yet mirrored as local event pages.
 - The official homepage source currently renders its four statistic counters as `0`; the preview does not turn those counters into fabricated counts.

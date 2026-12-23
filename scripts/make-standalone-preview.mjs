@@ -13,6 +13,7 @@ const js = await readFile(path.join(dist, 'assets', path.basename(jsPath)), 'utf
 const css = await readFile(path.join(dist, 'assets', path.basename(cssPath)), 'utf8')
 const assetsRoot = path.join(dist, 'sea-media')
 const media = {}
+const recruiterRoot = path.join(dist, 'assets', 'recruiters')
 
 async function collect(folder, prefix = '') {
   for (const entry of await readdir(folder, { withFileTypes: true })) {
@@ -27,8 +28,13 @@ async function collect(folder, prefix = '') {
 }
 
 await collect(assetsRoot)
+for (let index = 1; index <= 11; index++) {
+  const filename = `r${index}.jpg`
+  const bytes = await readFile(path.join(recruiterRoot, filename))
+  media[`recruiters/${filename}`] = `data:image/jpeg;base64,${bytes.toString('base64')}`
+}
 const map = JSON.stringify(media)
-const bootstrap = `(()=>{const seaMedia=${map};const resolveSeaMedia=value=>{if(typeof value!=="string")return value;const marker="/sea-media/";const at=value.indexOf(marker);if(at<0)return value;return seaMedia[value.slice(at+marker.length)]||value};const nativeSetAttribute=Element.prototype.setAttribute;Element.prototype.setAttribute=function(name,value){if(this instanceof HTMLImageElement&&String(name).toLowerCase()==="src")value=resolveSeaMedia(value);return nativeSetAttribute.call(this,name,value)};const srcDescriptor=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");if(srcDescriptor?.set)Object.defineProperty(HTMLImageElement.prototype,"src",{...srcDescriptor,set(value){return srcDescriptor.set.call(this,resolveSeaMedia(value))}})})();`
+const bootstrap = `(()=>{const seaMedia=${map};const resolveSeaMedia=value=>{if(typeof value!=="string")return value;let marker="/sea-media/";let at=value.indexOf(marker);if(at>=0)return seaMedia[value.slice(at+marker.length)]||value;marker="/assets/";at=value.indexOf(marker);if(at>=0)return seaMedia[value.slice(at+marker.length)]||value;return value};const nativeSetAttribute=Element.prototype.setAttribute;Element.prototype.setAttribute=function(name,value){if(this instanceof HTMLImageElement&&String(name).toLowerCase()==="src")value=resolveSeaMedia(value);return nativeSetAttribute.call(this,name,value)};const srcDescriptor=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");if(srcDescriptor?.set)Object.defineProperty(HTMLImageElement.prototype,"src",{...srcDescriptor,set(value){return srcDescriptor.set.call(this,resolveSeaMedia(value))}})})();`
 const safeJs = js.replaceAll('</script', '<\\/script')
 const html = `<!doctype html>
 <html lang="en">
